@@ -63,13 +63,15 @@ namespace sst {
 
 	/// @brief Processes the injector watches for
 	constexpr std::array TARGET_PROCESSES {
-		// Bundled Direct3D example windows (see examples/)
+		// Bundled example windows (see examples/)
 		L"dx9_x86.exe"sv,
 		L"dx9_x64.exe"sv,
 		L"dx10_x86.exe"sv,
 		L"dx10_x64.exe"sv,
 		L"dx11_x86.exe"sv,
 		L"dx11_x64.exe"sv,
+		L"opengl_x86.exe"sv,
+		L"opengl_x64.exe"sv,
 		// Sample games
 		L"dota2.exe"sv,
 		L"Hearthstone.exe"sv,

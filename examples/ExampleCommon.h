@@ -1,6 +1,6 @@
 #pragma once
 
-// Shared boilerplate for the Direct3D example windows: COM ownership,
+// Shared boilerplate for the example windows: COM ownership,
 // window creation and the render loop. Each example only implements
 // its API-specific init / resize / render.
 
@@ -43,7 +43,7 @@ namespace example {
 	/// @brief Callbacks an example provides to RunExample
 	template<typename State>
 	struct Callbacks {
-		bool (*init)(HWND, State &);		 ///< Create device / swap chain; false aborts
+		bool (*init)(HWND, State &);		 ///< Create device / context; false aborts
 		void (*resize)(HWND, State &, UINT, UINT); ///< Client area resized (non-zero size)
 		void (*render)(HWND, State &);		 ///< Draw and present one frame
 		void (*shutdown)(State &);		 ///< Release device objects (window still alive)
@@ -92,13 +92,14 @@ namespace example {
 	} // namespace detail
 
 	/// @brief Create a 1280x720 (client area) window, initialise the example and run its render loop
+	/// @param class_style Extra window class styles (e.g. CS_OWNDC for OpenGL)
 	/// @return Process exit code
 	template<typename State>
 	int RunExample(HINSTANCE hinstance, int ncmdshow, const wchar_t* class_name, const wchar_t* title,
-		       State &state, const Callbacks<State> &cb) {
+		       State &state, const Callbacks<State> &cb, UINT class_style = 0) {
 		WNDCLASSEXW wc {};
 		wc.cbSize	 = sizeof(wc);
-		wc.style	 = CS_HREDRAW | CS_VREDRAW;
+		wc.style	 = CS_HREDRAW | CS_VREDRAW | class_style;
 		wc.lpfnWndProc	 = detail::WndProc<State>;
 		wc.hInstance	 = hinstance;
 		wc.hCursor	 = LoadCursorW(nullptr, IDC_ARROW);
@@ -123,7 +124,7 @@ namespace example {
 
 		if (!cb.init(hwnd, state)) {
 			cb.shutdown(state);
-			MessageBoxW(hwnd, L"Failed to initialize the requested Direct3D mode.", title, MB_ICONERROR);
+			MessageBoxW(hwnd, L"Failed to initialize the requested graphics mode.", title, MB_ICONERROR);
 			DestroyWindow(hwnd);
 			return 1;
 		}

@@ -58,7 +58,7 @@ Disable with `-DSST_BUILD_TESTS=OFF`.
 
 ## Examples
 
-`examples/` contains minimal Direct3D windows that clear the screen every
+`examples/` contains minimal Direct3D and OpenGL windows that clear the screen every
 frame, useful as hook targets. They are built by default at the top level
 (disable with `-DSST_BUILD_EXAMPLES=OFF`) and named after their bitness —
 `dx9_x64.exe`, `dx10_x86.exe`, … — which `DLLInjector` already watches for.
@@ -69,6 +69,7 @@ Press **Esc** to close.
 | `dx9`   | `--mode=d3d9\|d3d9ex`, `--driver=ref`, `--vsync=0` |
 | `dx10`  | `--ver=10.0\|10.1`, `--driver=warp\|reference` |
 | `dx11`  | `--fl=9.1\|9.2\|9.3\|10.0\|10.1\|11.0\|11.1`, `--driver=warp` |
+| `opengl` | `--profile=compat\|core\|legacy`, `--ver=<major>.<minor>`, `--doublebuf=0`, `--vsync=0`, `--debug=0\|1`, `--forward=1` |
 
 ## Releases
 
